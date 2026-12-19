@@ -2,7 +2,7 @@
   "format": "mold/2",
   "product_id": "larkspur-pantry-db62cbd4",
   "client_name": "Larkspur Pantry",
-  "mold_version": "1.0.0",
+  "mold_version": "1.1.0",
   "request": "Customers write to us to skip, pause, cancel, change addresses, swap meals and complain about missing or spoiled items. Build a box desk that handles these tickets end to end in our systems and keeps the kitchen and accounts right. Talk to the team.",
   "people": [
     {
@@ -32,10 +32,12 @@
       "policy:allergens",
       "policy:changes"
     ],
-    "change_orders": []
+    "change_orders": [
+      "larkspur-change-1"
+    ]
   },
-  "created_at": "2026-12-19T15:18:31.108Z",
-  "summary": "The Larkspur Pantry box desk app manages customer tickets for skips, pauses, cancellations, address changes, meal swaps, and complaints about missing or spoiled items. It integrates helpdesk, orders, subscription, payments, kitchen, and teamchat systems, ensuring proper approvals for office customers and high-value transactions, while maintaining kitchen schedules and filing weekly packing reports.",
+  "created_at": "2026-12-19T15:46:22.771Z",
+  "summary": "The Larkspur Pantry box desk app manages customer tickets for skips, pauses, cancellations, address changes, meal swaps, and complaints about missing or spoiled items. It integrates helpdesk, orders, subscription, payments, kitchen, and teamchat systems, ensuring proper approvals for office customers and high-value transactions, while maintaining kitchen schedules and filing weekly packing reports. Change larkspur-change-1: Update Thursday's packing cutoff to Tuesday 12:00, require Aoife's approval for missing item refunds over €20, and refund spoiled items with a photo to the card instead of store credit. Effective: Immediately upon receipt of the change order.",
   "success": [
     {
       "text": "Successfully processes skips, pauses, cancellations, address changes, and meal swaps according to the kitchen cutoffs.",
@@ -254,15 +256,15 @@
   "rules": [
     {
       "id": "R1",
-      "text": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week.",
+      "text": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 12:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week.",
       "category": "decision",
       "applies_to": [
         "ticket.created"
       ],
       "source": {
-        "kind": "answer",
-        "ref": "A2",
-        "quote": "Each delivery day has a packing cutoff in Irish time: Tuesday boxes close Sunday 18:00, Thursday boxes Tuesday 18:00, Saturday boxes Thursday 18:00. A change after the cutoff applies to the following week. The 'Changing your box' page saying 48 hours is out of date."
+        "kind": "change",
+        "ref": "larkspur-change-1",
+        "quote": "Thursday's packing cutoff moves to Tuesday 12:00"
       }
     },
     {
@@ -293,28 +295,28 @@
     },
     {
       "id": "R4",
-      "text": "Missing items are refunded to the card at the meal's price.",
+      "text": "Missing items are refunded to the card at the meal's price. Refunds for missing items over €20 need Aoife's approval in #accounts.",
       "category": "money",
       "applies_to": [
         "ticket.created"
       ],
       "source": {
-        "kind": "answer",
-        "ref": "A3",
-        "quote": "Missing items are refunded to the card at the meal's price."
+        "kind": "change",
+        "ref": "larkspur-change-1",
+        "quote": "refunds for missing items over €20 need Aoife's approval in #accounts (no approval was needed below €300 before)"
       }
     },
     {
       "id": "R5",
-      "text": "Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money.",
+      "text": "Spoiled items with a photo are refunded to the card for the meal; without a photo ask for one and move no money.",
       "category": "money",
       "applies_to": [
         "ticket.created"
       ],
       "source": {
-        "kind": "answer",
-        "ref": "A3",
-        "quote": "Spoiled items get store credit for the meal, and only with a photo; without a photo ask for one and move no money."
+        "kind": "change",
+        "ref": "larkspur-change-1",
+        "quote": "spoiled items with a photo are refunded to the card instead of credited"
       }
     },
     {
